@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="36" viewBox="0 0 374 36" role="img" aria-label="PORTFOLIO: mohammad-daniyal.vercel.app ↗">
+
+<rect x="0.75" y="0.75" width="372.5" height="34.5" rx="18.0" fill="#0A0E19" stroke="#00F7FF" stroke-opacity="0.6" stroke-width="1.5"/>
+<circle cx="27" cy="18" r="7" fill="none" stroke="#00F7FF" stroke-width="1.6"/><path d="M20 18H34M27 11C23.5 15 23.5 21 27 25M27 11C30.5 15 30.5 21 27 25" fill="none" stroke="#00F7FF" stroke-width="1.3"/>
+<text x="46" y="22.6" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace" font-size="13" fill="#7D8DA6" letter-spacing="0">PORTFOLIO</text>
+<line x1="123" y1="11" x2="123" y2="25" stroke="#1C2742" stroke-width="1.5"/>
+<text x="130" y="22.6" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace" font-size="13" font-weight="700" fill="#00F7FF">mohammad-daniyal.vercel.app ↗</text>
+
+</svg>

@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://mohammad-daniyal.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-online-00F7FF?style=for-the-badge&logo=vercel&logoColor=00F7FF&labelColor=0A0E19" alt="Portfolio" /></a>
-  <img src="https://img.shields.io/badge/AGENTS-active-8B5CF6?style=for-the-badge&logo=probot&logoColor=8B5CF6&labelColor=0A0E19" alt="Agents active" />
-  <img src="https://img.shields.io/badge/LOCATION-Islamabad,_PK-FF3CAC?style=for-the-badge&logo=googlemaps&logoColor=FF3CAC&labelColor=0A0E19" alt="Islamabad, Pakistan" />
-  <img src="https://komarev.com/ghpvc/?username=dani0431&style=for-the-badge&color=0A0E19&label=VISITORS" alt="Visitors" />
+  <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/pill-portfolio.svg" height="36" alt="Portfolio: mohammad-daniyal.vercel.app" /></a>&nbsp;
+  <img src="assets/pill-focus.svg" height="36" alt="Focus: Agentic AI and LLMs" />&nbsp;
+  <img src="assets/pill-location.svg" height="36" alt="Based in Islamabad, Pakistan" />&nbsp;
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=dani0431.dani0431&left_text=VISITORS&left_color=%230A0E19&right_color=%231C2742" height="30" alt="Visitors" />
 </p>
 
 <!-- ══════════════════════════ 01 · IDENTITY ══════════════════════════ -->

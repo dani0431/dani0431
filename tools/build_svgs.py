@@ -163,13 +163,13 @@ def chip(x: float, y: float, text: str, color: str, size: int = 13, dot: bool = 
 
 # ---------------------------------------------------------------------------------------------- header
 def header() -> str:
-    w, h = 1200, 380
-    net = neural_bg(70, 1150, 46, 340, [4, 7, 9, 10, 10, 9, 10, 7, 4], seed=7, pulses=18)
+    w, h = 1200, 320
+    net = neural_bg(70, 1150, 40, 292, [4, 7, 9, 10, 10, 9, 10, 7, 4], seed=7, pulses=18)
 
     chips = []
     x = 60
     for text, color, dot in [("SYSTEM ONLINE", GREEN, True), ("LLMs · RAG · VISION · NLP", CYAN, False), ("ISLAMABAD · PK", VIOLET, False)]:
-        c, cw = chip(x, 300, text, color, dot=dot)
+        c, cw = chip(x, 252, text, color, dot=dot)
         chips.append(c)
         x += cw + 12
 
@@ -177,9 +177,10 @@ def header() -> str:
 <defs>{GLOW}
   <radialGradient id="aura1" cx="0.15" cy="0.1" r="0.7"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
   <radialGradient id="aura2" cx="0.85" cy="0.9" r="0.6"><stop offset="0" stop-color="#00F7FF" stop-opacity="0.22"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="textfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A0E19" stop-opacity="0.9"/><stop offset="0.5" stop-color="#0A0E19" stop-opacity="0.6"/><stop offset="0.66" stop-color="#0A0E19" stop-opacity="0"/></linearGradient>
   <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00F7FF" stop-opacity="0"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0.09"/></linearGradient>
   <clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
-  <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.75" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.74" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="netmask"><rect width="{w}" height="{h}" fill="url(#fadeL)"/></mask>
 </defs>
 <style>
@@ -205,18 +206,19 @@ def header() -> str:
 </g>
 {hud_corners(w, h)}
 <text x="{w - 40}" y="30" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">input → hidden layers → output</text>
-<rect x="40" y="56" width="640" height="290" rx="16" fill="{BG}" fill-opacity="0.55"/>
+<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#textfade)"/>
 <g class="rise" style="animation-delay:.1s">
-  <text x="60" y="88" font-family="{MONO}" font-size="16" fill="{CYAN}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
+  <text x="60" y="88" font-family="{MONO}" font-size="15" fill="{CYAN}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
 </g>
 <g class="rise" style="animation-delay:.3s">
-  <text x="58" y="168" font-family="{SANS}" font-weight="800" font-size="70" fill="{TEXT}" letter-spacing="2">MOHAMMAD</text>
+  <text x="58" y="164" font-family="{SANS}" font-weight="800" font-size="58" fill="{TEXT}" textLength="640" lengthAdjust="spacingAndGlyphs">MOHAMMAD DANIYAL</text>
 </g>
 <g class="rise" style="animation-delay:.5s">
-  <text x="58" y="242" font-family="{SANS}" font-weight="800" font-size="70" fill="{TEXT}" letter-spacing="2">DANIYAL</text>
+  <rect x="60" y="186" width="56" height="3" rx="1.5" fill="{CYAN}"/>
+  <rect x="122" y="186" width="18" height="3" rx="1.5" fill="{VIOLET}"/>
 </g>
 <g class="rise" style="animation-delay:.7s">
-  <text x="60" y="280" font-family="{SANS}" font-size="19" fill="{DIM}">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
+  <text x="60" y="226" font-family="{SANS}" font-size="19" fill="#A9B6CC">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
 </g>
 <g class="rise" style="animation-delay:.9s">{''.join(chips)}</g>
 """
@@ -466,6 +468,35 @@ def footer() -> str:
     return svg(w, h, body, "End of transmission — thanks for visiting")
 
 
+def pill(label: str, value: str, color: str, icon: str) -> str:
+    """A slim dark status pill: icon, dim label, coloured value."""
+    size = 13
+    lw = len(label) * size * MONO_W
+    vw = len(value) * size * MONO_W
+    w = int(18 + 18 + 10 + lw + 14 + vw + 18)
+    h = 36
+    vx = 46 + lw + 14
+    icons = {
+        "globe": f'<circle cx="27" cy="18" r="7" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M20 18H34M27 11C23.5 15 23.5 21 27 25M27 11C30.5 15 30.5 21 27 25" fill="none" stroke="{color}" stroke-width="1.3"/>',
+        "pin": f'<path d="M27 26C27 26 21.5 20.5 21.5 16.5A5.5 5.5 0 0 1 32.5 16.5C32.5 20.5 27 26 27 26Z" fill="none" stroke="{color}" stroke-width="1.6"/><circle cx="27" cy="16.5" r="2" fill="{color}"/>',
+        "chip": f'<rect x="21" y="12" width="12" height="12" rx="2" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M24 9V12M30 9V12M24 24V27M30 24V27M18 15H21M18 21H21M33 15H36M33 21H36" stroke="{color}" stroke-width="1.3"/>',
+    }
+    body = f"""
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2}" fill="{BG}" stroke="{color}" stroke-opacity="0.6" stroke-width="1.5"/>
+{icons[icon]}
+<text x="46" y="{h / 2 + 4.6}" font-family="{MONO}" font-size="{size}" fill="{DIM}" letter-spacing="0">{e(label)}</text>
+<line x1="{46 + lw + 7:.0f}" y1="11" x2="{46 + lw + 7:.0f}" y2="25" stroke="{LINE}" stroke-width="1.5"/>
+<text x="{vx:.0f}" y="{h / 2 + 4.6}" font-family="{MONO}" font-size="{size}" font-weight="700" fill="{color}">{e(value)}</text>
+"""
+    return svg(w, h, body, f"{label}: {value}")
+
+
+PILLS = [
+    ("portfolio", "PORTFOLIO", "mohammad-daniyal.vercel.app ↗", CYAN, "globe"),
+    ("focus", "FOCUS", "Agentic AI · LLMs", VIOLET, "chip"),
+    ("location", "BASED IN", "Islamabad, PK", MAGENTA, "pin"),
+]
+
 CARDS = [
     ("AI HOME PLANNER", "PRIVATE · DEMO ON REQUEST", VIOLET,
      "Twenty specialist LangGraph agents draft furnished CAD plans, elevations, MEP layouts and a walkable 3D home, then check it and export PDF & DXF.",
@@ -506,6 +537,8 @@ def main() -> None:
     (OUT / "footer.svg").write_text(footer(), encoding="utf-8")
     for n, (slug, title, note) in enumerate(SECTIONS, 1):
         (OUT / f"section-{slug}.svg").write_text(section(n, title, note), encoding="utf-8")
+    for slug, *args in PILLS:
+        (OUT / f"pill-{slug}.svg").write_text(pill(*args), encoding="utf-8")
     for n, c in enumerate(CARDS, 1):
         (OUT / f"project-{n}.svg").write_text(card(n, *c), encoding="utf-8")
     print("wrote", len(list(OUT.glob("*.svg"))), "SVGs to", OUT)
