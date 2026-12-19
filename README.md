@@ -76,16 +76,9 @@ objective:    "Turn research-grade AI into products people actually use."
 <img src="assets/section-telemetry.svg" width="100%" alt="05 Telemetry" />
 
 <p align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=dani0431&show_icons=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0F1115&title_color=C9A96E&icon_color=8FA3BF&text_color=C9CCD1&ring_color=C9A96E" alt="GitHub stats" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dani0431&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0F1115&title_color=C9A96E&text_color=C9CCD1" alt="Top languages" />
+  <img src="assets/stats-overview.svg" width="100%" alt="GitHub stats: repositories, stars, commits and contribution streak" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=dani0431&hide_border=true&border_radius=14&background=0F1115&ring=8FA3BF&fire=9FB5A8&currStreakNum=EEEAE3&currStreakLabel=C9A96E&sideNums=EEEAE3&sideLabels=C9CCD1&dates=8C929C&stroke=262A33" alt="Contribution streak" />
-</p>
-
-<p align="center">
-  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dani0431&theme=github_dark" alt="Repositories per language" />
-  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=dani0431&theme=github_dark" alt="Most committed languages" />
-  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=dani0431&theme=github_dark&utcOffset=5" alt="Most productive hours (Pakistan time)" />
+  <img src="assets/stats-activity.svg" width="100%" alt="Languages and commit hours" />
 </p>
