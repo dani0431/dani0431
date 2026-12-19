@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="249" height="36" viewBox="0 0 249 36" role="img" aria-label="FOCUS: Agentic AI · LLMs">
 
-<rect x="0.75" y="0.75" width="247.5" height="34.5" rx="18.0" fill="#0F1115" stroke="#8FA3BF" stroke-opacity="0.6" stroke-width="1.5"/>
-<rect x="21" y="12" width="12" height="12" rx="2" fill="none" stroke="#8FA3BF" stroke-width="1.6"/><path d="M24 9V12M30 9V12M24 24V27M30 24V27M18 15H21M18 21H21M33 15H36M33 21H36" stroke="#8FA3BF" stroke-width="1.3"/>
+<defs><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0.75" y="0.75" width="247.5" height="34.5" rx="18.0" fill="#0F1115" stroke="#8FA3BF" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="1" y="1" width="247" height="34" rx="17.5" fill="none" stroke="#8FA3BF" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="14 86" filter="url(#softglow)" opacity="0.9"><animate attributeName="stroke-dashoffset" values="0;-100" dur="6s" begin="-0s" repeatCount="indefinite"/></rect>
+<rect x="21" y="12" width="12" height="12" rx="2" fill="none" stroke="#8FA3BF" stroke-width="1.6"/><path d="M24 9V12M30 9V12M24 24V27M30 24V27M18 15H21M18 21H21M33 15H36M33 21H36" stroke="#8FA3BF" stroke-width="1.3"/><rect x="24.5" y="15.5" width="5" height="5" rx="1" fill="#8FA3BF"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/></rect>
 <text x="46" y="22.6" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace" font-size="13" fill="#8C929C" letter-spacing="0">FOCUS</text>
 <line x1="92" y1="11" x2="92" y2="25" stroke="#262A33" stroke-width="1.5"/>
 <text x="99" y="22.6" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace" font-size="13" font-weight="700" fill="#8FA3BF">Agentic AI · LLMs</text>

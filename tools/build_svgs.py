@@ -84,6 +84,44 @@ def hud_corners(w: int, h: int, pad: int = 14, size: int = 22, color: str = GOLD
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" opacity="0.8"/>'
 
 
+def border_trace(w: float, h: float, rx: float = 18, color: str = GOLD, dur: float = 9, seg: float = 12,
+                 delay: float = 0, width: float = 2, inset: float = 1) -> str:
+    """A short glowing segment of light that travels around a rounded border."""
+    return (
+        f'<rect x="{inset}" y="{inset}" width="{w - 2 * inset}" height="{h - 2 * inset}" rx="{rx}" fill="none" '
+        f'stroke="{color}" stroke-width="{width}" stroke-linecap="round" pathLength="100" '
+        f'stroke-dasharray="{seg} {100 - seg}" filter="url(#softglow)" opacity="0.9">'
+        f'<animate attributeName="stroke-dashoffset" values="0;-100" dur="{dur}s" begin="-{delay}s" '
+        f'repeatCount="indefinite"/></rect>'
+    )
+
+
+def dust(x0: float, x1: float, y0: float, y1: float, n: int, seed: int, color: str = GOLD) -> str:
+    """Tiny motes drifting upward and fading, like dust in a beam of light."""
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(n):
+        x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        dur = rnd.uniform(6, 11)
+        rise = rnd.uniform(30, 70)
+        start = rnd.uniform(0, dur)
+        out.append(
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(0.8, 1.8):.1f}" fill="{color}" opacity="0">'
+            f'<animate attributeName="cy" values="{y:.0f};{y - rise:.0f}" dur="{dur:.1f}s" begin="-{start:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.75;0" dur="{dur:.1f}s" begin="-{start:.1f}s" repeatCount="indefinite"/></circle>'
+        )
+    return "".join(out)
+
+
+def wipe(cid: str, x: float, y: float, w: float, h: float, dur: float, begin: float) -> str:
+    """A clip path whose window opens left to right once, to write text in."""
+    return (
+        f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="0" height="{h}">'
+        f'<animate attributeName="width" values="0;{w}" dur="{dur}s" begin="{begin}s" fill="freeze" '
+        f'calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.2 1"/></rect></clipPath>'
+    )
+
+
 def neural_bg(
     x0: float, x1: float, y0: float, y1: float, layers: list[int], seed: int,
     edge_op: float = 1.0, pulses: int = 12, node_r: float = 4.2,
@@ -182,6 +220,9 @@ def header() -> str:
   <clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
   <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.74" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="netmask"><rect width="{w}" height="{h}" fill="url(#fadeL)"/></mask>
+  {wipe("namewipe", 50, 100, 680, 80, 1.4, 0.4)}
+  {wipe("tagwipe", 56, 204, 660, 32, 1.8, 1.5)}
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 </defs>
 <style>
   .flow {{ stroke-dasharray: 4 9; animation: flow 3s linear infinite; opacity: .7 }}
@@ -194,8 +235,10 @@ def header() -> str:
   @keyframes scan {{ from {{ transform: translateY(-90px) }} to {{ transform: translateY({h}px) }} }}
   .rise {{ opacity: 0; animation: rise .9s ease-out forwards }}
   @keyframes rise {{ from {{ opacity:0; transform: translateY(12px) }} to {{ opacity:1; transform: none }} }}
-  .shine {{ animation: shine 6s ease-in-out infinite }}
-  @keyframes shine {{ 0%,100% {{ opacity: 1 }} 50% {{ opacity: .78 }} }}
+  .grow {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow .9s cubic-bezier(.4,0,.2,1) forwards }}
+  @keyframes grow {{ to {{ transform: scaleX(1) }} }}
+  .corners {{ animation: corners 4s ease-in-out infinite }}
+  @keyframes corners {{ 0%,100% {{ opacity: 1 }} 50% {{ opacity: .45 }} }}
 </style>
 {panel(w, h, grid=False)}
 <g clip-path="url(#card)">
@@ -203,24 +246,31 @@ def header() -> str:
   <rect width="{w}" height="{h}" fill="url(#aura2)"/>
   <g mask="url(#netmask)">{net}</g>
   <rect class="scan" x="0" y="0" width="{w}" height="90" fill="url(#scan)"/>
+  {dust(560, 1180, 40, 320, 34, seed=5)}
 </g>
-{hud_corners(w, h)}
+<g class="corners">{hud_corners(w, h)}</g>
+{border_trace(w, h, dur=11, seg=9)}
 <text x="{w - 40}" y="30" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">input → hidden layers → output</text>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#textfade)"/>
 <g class="rise" style="animation-delay:.1s">
   <text x="60" y="88" font-family="{MONO}" font-size="15" fill="{GOLD}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
 </g>
-<g class="rise" style="animation-delay:.3s">
+<g clip-path="url(#namewipe)">
   <text x="58" y="164" font-family="{SANS}" font-weight="800" font-size="58" fill="{TEXT}" textLength="640" lengthAdjust="spacingAndGlyphs">MOHAMMAD DANIYAL</text>
 </g>
-<g class="rise" style="animation-delay:.5s">
-  <rect x="60" y="186" width="56" height="3" rx="1.5" fill="{GOLD}"/>
-  <rect x="122" y="186" width="18" height="3" rx="1.5" fill="{STEEL}"/>
-</g>
-<g class="rise" style="animation-delay:.7s">
+<rect x="56" y="112" width="3" height="60" rx="1.5" fill="{GOLD}" opacity="0">
+  <animate attributeName="x" values="56;704" dur="1.4s" begin="0.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.2 1"/>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.85;1" dur="1.9s" begin="0.4s" fill="freeze"/>
+</rect>
+<rect class="grow" style="animation-delay:1.5s" x="60" y="186" width="56" height="3" rx="1.5" fill="{GOLD}"/>
+<rect class="grow" style="animation-delay:1.75s" x="122" y="186" width="18" height="3" rx="1.5" fill="{STEEL}"/>
+<rect y="185" width="22" height="5" fill="url(#glint)" opacity="0.8">
+  <animate attributeName="x" values="50;130;130" keyTimes="0;0.4;1" dur="4s" begin="2.6s" repeatCount="indefinite"/>
+</rect>
+<g clip-path="url(#tagwipe)">
   <text x="60" y="226" font-family="{SANS}" font-size="19" fill="#B4B8BF">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
 </g>
-<g class="rise" style="animation-delay:.9s">{''.join(chips)}</g>
+<g class="rise" style="animation-delay:2.3s">{''.join(chips)}</g>
 """
     return svg(w, h, body, "Mohammad Daniyal — Agentic AI Engineer")
 
@@ -278,6 +328,7 @@ def network() -> str:
 {panel(w, h, grid=False)}
 <g clip-path="url(#sg)" opacity="0.45">{neural_bg(40, 1160, 70, 450, [5, 8, 9, 9, 9, 9, 8, 5], seed=21, edge_op=0.7, pulses=8, node_r=3.2)}</g>
 {hud_corners(w, h)}
+{border_trace(w, h, dur=12, seg=8)}
 <text x="40" y="46" font-family="{MONO}" font-size="14" fill="{GOLD}" letter-spacing="3">// MULTI-AGENT SKILL GRAPH</text>
 <text x="{w - 40}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">1 orchestrator · 8 specialist agents</text>
 {''.join(edges)}
@@ -320,6 +371,12 @@ def card(i: int, title: str, status: str, status_color: str, desc: str, tags: li
 <style>
   .blink {{ animation: blink 1.2s steps(2,start) infinite }}
   @keyframes blink {{ to {{ visibility: hidden }} }}
+  .rise {{ opacity: 0; animation: rise .8s ease-out forwards }}
+  @keyframes rise {{ from {{ opacity:0; transform: translateY(10px) }} to {{ opacity:1; transform: none }} }}
+  .nudge {{ animation: nudge 2.2s ease-in-out infinite }}
+  @keyframes nudge {{ 0%,100% {{ transform: none }} 50% {{ transform: translate(3px,-3px) }} }}
+  .float {{ animation: float 7s ease-in-out infinite }}
+  @keyframes float {{ 0%,100% {{ transform: none }} 50% {{ transform: translateY(-6px) }} }}
 </style>
 {panel(w, h, grid=False)}
 <g clip-path="url(#c)">
@@ -330,15 +387,18 @@ def card(i: int, title: str, status: str, status_color: str, desc: str, tags: li
   <rect y="{h - 3}" width="160" height="2.5" fill="url(#sweep)">
     <animate attributeName="x" values="{w + 10};-170" dur="4.2s" begin="-{i * 0.9:.1f}s" repeatCount="indefinite"/></rect>
 </g>
-<text x="{w - 30}" y="92" text-anchor="end" font-family="{SANS}" font-weight="800" font-size="84" fill="{TEXT}" fill-opacity="0.05">{i:02d}</text>
-<polygon points="44,38 56,45 56,59 44,66 32,59 32,45" fill="none" stroke="{GOLD}" stroke-width="2" filter="url(#softglow)"/>
-<circle cx="44" cy="52" r="3.5" fill="{GOLD}"/>
+{border_trace(w, h, dur=10, seg=10, delay=i * 1.7)}
+<text class="float" x="{w - 30}" y="92" text-anchor="end" font-family="{SANS}" font-weight="800" font-size="84" fill="{TEXT}" fill-opacity="0.05">{i:02d}</text>
+<polygon points="44,38 56,45 56,59 44,66 32,59 32,45" fill="none" stroke="{GOLD}" stroke-width="2" filter="url(#softglow)">
+  <animateTransform attributeName="transform" type="rotate" values="0 44 52;360 44 52" dur="14s" repeatCount="indefinite"/></polygon>
+<circle cx="44" cy="52" r="3.5" fill="{GOLD}"><animate attributeName="r" values="3.5;5;3.5" dur="2.4s" repeatCount="indefinite"/></circle>
 <text x="70" y="57" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">PROJECT_{i:02d}</text>
 <g transform="translate({w - 34 - sw:.0f} 36)">{st}</g>
-<text x="34" y="104" font-family="{SANS}" font-weight="800" font-size="25" fill="{TEXT}" letter-spacing="0.5">{e(title)}</text>
-{desc_svg}
-{''.join(tag_svg)}
-<text x="{w - 32}" y="{h - 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="1">{e(cta)} ↗</text>
+<g class="rise" style="animation-delay:.15s"><text x="34" y="104" font-family="{SANS}" font-weight="800" font-size="25" fill="{TEXT}" letter-spacing="0.5">{e(title)}</text></g>
+<g class="rise" style="animation-delay:.35s">{desc_svg}</g>
+<g class="rise" style="animation-delay:.55s">{''.join(tag_svg)}</g>
+<text x="{w - 48}" y="{h - 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="1">{e(cta)}</text>
+<g class="nudge"><text x="{w - 32}" y="{h - 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}">↗</text></g>
 """
     return svg(w, h, body, f"{title}: {desc}")
 
@@ -354,10 +414,13 @@ def section(num: int, title: str, note: str) -> str:
   <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A96E" stop-opacity="0.8"/><stop offset="0.6" stop-color="#8FA3BF" stop-opacity="0.4"/><stop offset="1" stop-color="#8FA3BF" stop-opacity="0"/></linearGradient>
   <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 </defs>
-<polygon points="34,22 50,31 50,49 34,58 18,49 18,31" fill="{STEEL}" fill-opacity="0.12" stroke="{GOLD}" stroke-width="2" filter="url(#softglow)"/>
+<polygon points="34,22 50,31 50,49 34,58 18,49 18,31" fill="{STEEL}" fill-opacity="0.12" stroke="{GOLD}" stroke-opacity="0.45" stroke-width="2"/>
+<polygon points="34,22 50,31 50,49 34,58 18,49 18,31" fill="none" stroke="{GOLD}" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="30 70" filter="url(#softglow)">
+  <animate attributeName="stroke-dashoffset" values="0;-100" dur="3.5s" begin="-{num * 0.5:.1f}s" repeatCount="indefinite"/></polygon>
 <text x="34" y="45" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="13" fill="{GOLD}">{num:02d}</text>
 <text x="68" y="48" font-family="{MONO}" font-size="18" fill="{STEEL}">//</text>
-<text x="{tx}" y="48" font-family="{MONO}" font-weight="700" font-size="{size}" fill="{TEXT}" letter-spacing="3">{e(title)}</text>
+<clipPath id="tw"><rect x="{tx - 4}" y="20" width="0" height="40"><animate attributeName="width" values="0;{line_x - tx:.0f}" dur="1s" begin="0.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.2 1"/></rect></clipPath>
+<text x="{tx}" y="48" clip-path="url(#tw)" font-family="{MONO}" font-weight="700" font-size="{size}" fill="{TEXT}" letter-spacing="3">{e(title)}</text>
 <rect x="{line_x:.0f}" y="40" width="{w - line_x - 20:.0f}" height="1.5" fill="url(#ln)"/>
 <rect y="39" width="90" height="3.5" fill="url(#gl)" opacity="0.8">
   <animate attributeName="x" values="{line_x:.0f};{w - 120}" dur="3.2s" begin="-{num * 0.6:.1f}s" repeatCount="indefinite"/></rect>
@@ -375,12 +438,19 @@ def pill(label: str, value: str, color: str, icon: str) -> str:
     h = 36
     vx = 46 + lw + 14
     icons = {
-        "globe": f'<circle cx="27" cy="18" r="7" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M20 18H34M27 11C23.5 15 23.5 21 27 25M27 11C30.5 15 30.5 21 27 25" fill="none" stroke="{color}" stroke-width="1.3"/>',
-        "pin": f'<path d="M27 26C27 26 21.5 20.5 21.5 16.5A5.5 5.5 0 0 1 32.5 16.5C32.5 20.5 27 26 27 26Z" fill="none" stroke="{color}" stroke-width="1.6"/><circle cx="27" cy="16.5" r="2" fill="{color}"/>',
-        "chip": f'<rect x="21" y="12" width="12" height="12" rx="2" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M24 9V12M30 9V12M24 24V27M30 24V27M18 15H21M18 21H21M33 15H36M33 21H36" stroke="{color}" stroke-width="1.3"/>',
+        "globe": f'<circle cx="27" cy="18" r="7" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M20 18H34" stroke="{color}" stroke-width="1.3"/>'
+                 f'<ellipse cx="27" cy="18" rx="3.5" ry="7" fill="none" stroke="{color}" stroke-width="1.3">'
+                 f'<animate attributeName="rx" values="3.5;0.4;3.5" dur="3s" repeatCount="indefinite"/></ellipse>',
+        "pin": f'<g><path d="M27 26C27 26 21.5 20.5 21.5 16.5A5.5 5.5 0 0 1 32.5 16.5C32.5 20.5 27 26 27 26Z" fill="none" stroke="{color}" stroke-width="1.6"/><circle cx="27" cy="16.5" r="2" fill="{color}"/>'
+               f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0;0 0" keyTimes="0;0.25;0.5;1" dur="2.2s" repeatCount="indefinite"/></g>'
+               f'<ellipse cx="27" cy="28.5" rx="3" ry="0.9" fill="{color}" opacity="0.35"/>',
+        "chip": f'<rect x="21" y="12" width="12" height="12" rx="2" fill="none" stroke="{color}" stroke-width="1.6"/><path d="M24 9V12M30 9V12M24 24V27M30 24V27M18 15H21M18 21H21M33 15H36M33 21H36" stroke="{color}" stroke-width="1.3"/>'
+                f'<rect x="24.5" y="15.5" width="5" height="5" rx="1" fill="{color}"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/></rect>',
     }
     body = f"""
-<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2}" fill="{BG}" stroke="{color}" stroke-opacity="0.6" stroke-width="1.5"/>
+<defs><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2}" fill="{BG}" stroke="{color}" stroke-opacity="0.45" stroke-width="1.5"/>
+{border_trace(w, h, rx=h / 2 - 0.5, color=color, dur=6, seg=14, width=1.6, inset=1)}
 {icons[icon]}
 <text x="46" y="{h / 2 + 4.6}" font-family="{MONO}" font-size="{size}" fill="{DIM}" letter-spacing="0">{e(label)}</text>
 <line x1="{46 + lw + 7:.0f}" y1="11" x2="{46 + lw + 7:.0f}" y2="25" stroke="{LINE}" stroke-width="1.5"/>

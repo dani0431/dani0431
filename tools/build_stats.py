@@ -17,7 +17,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 from build_svgs import (
-    BG, DIM, GLOW, GOLD, LINE, MONO, OUT, SAGE, SANS, STEEL, TEXT, e, hud_corners, panel, svg,
+    BG, DIM, GLOW, GOLD, LINE, MONO, OUT, SAGE, SANS, STEEL, TEXT, border_trace, e, hud_corners, panel, svg,
 )
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "dani0431")
@@ -261,10 +261,16 @@ def brain(x0: float, y0: float, scale: float, uid: str, seed: int = 11, animate:
         t = (warm[i] + warm[j]) / 2
         out.append(f'<line x1="{X(pts[i])}" y1="{Y(pts[i])}" x2="{X(pts[j])}" y2="{Y(pts[j])}" '
                    f'stroke="{mix(t)}" stroke-opacity="{0.28 + 0.4 * t:.2f}" stroke-width="{0.7 + 0.5 * t:.1f}"/>')
+    tw = random.Random(seed + 1000)
     for i, p in enumerate(pts):
         r = (1.25 if i < n_rim else 1.5) * scale / 3.4
+        twinkle = ""
+        if animate and tw.random() < 0.28:
+            d = tw.uniform(2.5, 5.5)
+            twinkle = (f'<animate attributeName="fill" values="{BG};{mix(min(1, warm[i] + 0.5))};{BG}" dur="{d:.1f}s" '
+                       f'begin="-{tw.uniform(0, d):.1f}s" repeatCount="indefinite"/>')
         out.append(f'<circle cx="{X(p)}" cy="{Y(p)}" r="{r:.1f}" fill="{BG}" stroke="{mix(warm[i])}" '
-                   f'stroke-width="0.9" stroke-opacity="{0.6 + 0.4 * warm[i]:.2f}"/>')
+                   f'stroke-width="0.9" stroke-opacity="{0.6 + 0.4 * warm[i]:.2f}">{twinkle}</circle>')
 
     for k, h in enumerate(hubs):
         p = pts[h]
@@ -332,7 +338,11 @@ def overview(s: dict) -> str:
 <g class="rise" style="animation-delay:.3s">
   <circle cx="996" cy="150" r="{ring_r}" fill="none" stroke="{LINE}" stroke-width="7"/>
   <circle cx="996" cy="150" r="{ring_r}" fill="none" stroke="{GOLD}" stroke-width="7" stroke-linecap="round"
-          stroke-dasharray="{circ * frac:.1f} {circ:.1f}" transform="rotate(-90 996 150)"/>
+          stroke-dasharray="0 {circ:.1f}" transform="rotate(-90 996 150)">
+    <animate attributeName="stroke-dasharray" values="0 {circ:.1f};{circ * frac:.1f} {circ:.1f}" dur="1.8s" begin="0.5s"
+             fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/></circle>
+  <g><circle cx="996" cy="{150 - ring_r - 13}" r="2.6" fill="{HOT}" filter="url(#softglow)"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 996 150;360 996 150" dur="7s" repeatCount="indefinite"/></g>
   <text x="996" y="165" text-anchor="middle" font-family="{SANS}" font-size="44" font-weight="700" fill="{TEXT}">{st["current"]}</text>
   <text x="996" y="236" text-anchor="middle" font-family="{SANS}" font-size="17" font-weight="600" fill="{GOLD}">Current streak</text>
   <text x="996" y="258" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{DIM}">{e(fmt_range(st["cur_range"]))}</text>
@@ -350,19 +360,32 @@ def overview(s: dict) -> str:
 
     body = f"""
 <defs>{GLOW}<clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
-<radialGradient id="aura" cx="50%" cy="52%" r="38%"><stop offset="0" stop-color="{GOLD}" stop-opacity="0.10"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient></defs>
+<radialGradient id="aura" cx="50%" cy="52%" r="38%"><stop offset="0" stop-color="{GOLD}" stop-opacity="0.10"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>
+<clipPath id="brainzone"><rect x="404" y="60" width="412" height="350"/></clipPath>
+<linearGradient id="vfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="sweepmask"><rect x="404" y="60" width="412" height="350" fill="url(#vfade)"/></mask>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{HOT}" stop-opacity="0"/><stop offset="0.5" stop-color="{HOT}" stop-opacity="0.16"/><stop offset="1" stop-color="{HOT}" stop-opacity="0"/></linearGradient></defs>
 <style>
   .rise {{ opacity: 0; animation: rise .8s ease-out forwards; }}
   @keyframes rise {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: none; }} }}
+  .vgrow {{ transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: vgrow 1s ease-out forwards; }}
+  @keyframes vgrow {{ to {{ transform: scaleY(1); }} }}
+  .aura {{ animation: aura 5s ease-in-out infinite; }}
+  @keyframes aura {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: .55; }} }}
 </style>
 {panel(w, h, grid=False)}
-<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="url(#aura)"/></g>
+<g clip-path="url(#card)"><rect class="aura" width="{w}" height="{h}" fill="url(#aura)"/></g>
 {hud_corners(w, h)}
+{border_trace(w, h, dur=12, seg=8)}
 <text x="50" y="52" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="3">// GITHUB_TELEMETRY</text>
 <text x="{w - 50}" y="52" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">auto-refreshed daily · @{e(LOGIN)}</text>
-<g>{brain(424, 70, 3.55, "b1")}</g>
-<line x1="400" y1="96" x2="400" y2="390" stroke="{LINE}" stroke-width="1"/>
-<line x1="820" y1="96" x2="820" y2="390" stroke="{LINE}" stroke-width="1"/>
+<g>{brain(424, 70, 3.55, "b1")}
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="7s" repeatCount="indefinite"
+                    calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></g>
+<g clip-path="url(#brainzone)" mask="url(#sweepmask)"><rect y="60" width="90" height="350" fill="url(#sweep)">
+  <animate attributeName="x" values="330;830;830" keyTimes="0;0.6;1" dur="6s" begin="1s" repeatCount="indefinite"/></rect></g>
+<line class="vgrow" style="animation-delay:.2s" x1="400" y1="96" x2="400" y2="390" stroke="{LINE}" stroke-width="1"/>
+<line class="vgrow" style="animation-delay:.3s" x1="820" y1="96" x2="820" y2="390" stroke="{LINE}" stroke-width="1"/>
 {''.join(metric)}
 {right}
 """
@@ -416,7 +439,8 @@ def activity(s: dict) -> str:
 
     body = f"""
 <defs>{GLOW}<clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
-<clipPath id="langbar"><rect x="50" y="84" width="510" height="12" rx="6"/></clipPath>
+<clipPath id="langbar"><rect x="50" y="84" width="0" height="12" rx="6"><animate attributeName="width" values="0;510" dur="1.6s" begin="0.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/></rect></clipPath>
+<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <linearGradient id="barfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{HOT}"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0.35"/></linearGradient></defs>
 <style>
   .rise {{ opacity: 0; animation: rise .8s ease-out forwards; }}
@@ -427,14 +451,17 @@ def activity(s: dict) -> str:
 {panel(w, h, grid=False)}
 <g clip-path="url(#card)" opacity="0.13">{brain(430, 34, 3.4, "b2", seed=23, animate=False)}</g>
 {hud_corners(w, h)}
+{border_trace(w, h, dur=12, seg=8, delay=6)}
 <text x="50" y="52" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="3">// LANGUAGES</text>
 <text x="560" y="52" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">public repos · by code size</text>
-<g clip-path="url(#langbar)">{''.join(bar)}</g>
+<g clip-path="url(#langbar)">{''.join(bar)}
+  <rect y="84" width="60" height="12" fill="url(#glint)"><animate attributeName="x" values="-60;570;570" keyTimes="0;0.5;1" dur="5s" begin="2s" repeatCount="indefinite"/></rect></g>
 {''.join(legend)}
 <line x1="610" y1="80" x2="610" y2="280" stroke="{LINE}" stroke-width="1"/>
 <text x="660" y="52" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="3">// COMMIT_HOURS</text>
 <text x="{w - 50}" y="52" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">Pakistan time (UTC+5) · {peak_note}</text>
 <line x1="{cx0}" y1="{base}" x2="{cx0 + cw}" y2="{base}" stroke="{LINE}" stroke-width="1"/>
+<rect y="{base - 1}" width="50" height="2.5" fill="url(#glint)"><animate attributeName="x" values="{cx0 - 50};{cx0 + cw};{cx0 + cw}" keyTimes="0;0.55;1" dur="4.5s" begin="1.5s" repeatCount="indefinite"/></rect>
 {''.join(bars)}
 {ticks}
 """
