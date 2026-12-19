@@ -92,7 +92,9 @@ objective:    "Turn research-grade AI into products people actually use."
 </p>
 
 <p align="center">
-  <img src="https://github-trophies.vercel.app/?username=dani0431&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&row=1&column=7" alt="Trophies" />
+  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dani0431&theme=github_dark" alt="Repositories per language" />
+  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=dani0431&theme=github_dark" alt="Most committed languages" />
+  <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=dani0431&theme=github_dark&utcOffset=5" alt="Most productive hours (Pakistan time)" />
 </p>
 
 <!-- ══════════════════════════ 07 · ACTIVITY ══════════════════════════ -->

@@ -84,6 +84,66 @@ def hud_corners(w: int, h: int, pad: int = 14, size: int = 22, color: str = CYAN
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" opacity="0.8"/>'
 
 
+def neural_bg(
+    x0: float, x1: float, y0: float, y1: float, layers: list[int], seed: int,
+    edge_op: float = 1.0, pulses: int = 12, node_r: float = 4.2,
+) -> str:
+    """A layered neural network (input -> hidden -> output) with weighted links, nodes that fire
+    in turn and signals propagating forward layer by layer."""
+    rnd = random.Random(seed)
+    cols = len(layers)
+    pos = []
+    for c, n in enumerate(layers):
+        x = x0 + (x1 - x0) * c / (cols - 1)
+        pos.append([(x + rnd.uniform(-6, 6), y0 + (y1 - y0) * (i + 0.5) / n + rnd.uniform(-5, 5)) for i in range(n)])
+    links = []
+    for c in range(cols - 1):
+        for ax, ay in pos[c]:
+            for bx, by in pos[c + 1]:
+                wgt = rnd.random()
+                if wgt < 0.3:
+                    continue
+                color = CYAN if rnd.random() < 0.55 else VIOLET
+                links.append(
+                    f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" stroke="{color}" '
+                    f'stroke-opacity="{(0.04 + 0.2 * wgt) * edge_op:.3f}" stroke-width="{0.5 + 0.9 * wgt:.2f}"/>'
+                )
+    seg = 0.6
+    cycle = (cols - 1) * seg + 1.6
+    sig = []
+    for p in range(pulses):
+        idx = rnd.randrange(len(pos[0]))
+        offset = rnd.uniform(0, cycle)
+        color = [CYAN, VIOLET, MAGENTA][p % 3]
+        for c in range(cols - 1):
+            nxt = rnd.randrange(len(pos[c + 1]))
+            (ax, ay), (bx, by) = pos[c][idx], pos[c + 1][nxt]
+            k0 = max(c * seg / cycle, 0.001)
+            k1 = (c + 1) * seg / cycle
+            sig.append(
+                f'<circle r="2.3" fill="{color}" filter="url(#softglow)">'
+                f'<animateMotion path="M{ax:.1f} {ay:.1f}L{bx:.1f} {by:.1f}" dur="{cycle:.2f}s" begin="-{offset:.2f}s" '
+                f'repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;{k0:.3f};{k1:.3f};1"/>'
+                f'<animate attributeName="opacity" dur="{cycle:.2f}s" begin="-{offset:.2f}s" repeatCount="indefinite" '
+                f'values="0;0;1;1;0;0" keyTimes="0;{k0:.3f};{k0 + 0.002:.3f};{k1:.3f};{k1 + 0.002:.3f};1"/></circle>'
+            )
+            idx = nxt
+    nodes = []
+    for c, col in enumerate(pos):
+        color = [CYAN, VIOLET, MAGENTA][c % 3] if c not in (0, cols - 1) else CYAN
+        for i, (x, y) in enumerate(col):
+            nodes.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{node_r}" fill="{BG}" stroke="{color}" stroke-opacity="{0.55 * edge_op + 0.2:.2f}" stroke-width="1.3"/>'
+                f'<circle class="fire" cx="{x:.1f}" cy="{y:.1f}" r="{node_r * 0.55:.1f}" fill="{color}" '
+                f'style="animation-delay:{c * 0.35 + rnd.uniform(0, 0.25) - cycle:.2f}s;animation-duration:{cycle:.2f}s"/>'
+            )
+    style = (
+        "<style>.fire { animation: fire 4s ease-in-out infinite; opacity: .25 }"
+        "@keyframes fire { 0%,100% { opacity: .2 } 12% { opacity: 1 } 30% { opacity: .25 } }</style>"
+    )
+    return style + "".join(links) + "".join(sig) + "".join(nodes)
+
+
 def chip(x: float, y: float, text: str, color: str, size: int = 13, dot: bool = False) -> tuple[str, float]:
     w = len(text) * size * MONO_W + 28 + (14 if dot else 0)
     out = (
@@ -104,41 +164,7 @@ def chip(x: float, y: float, text: str, color: str, size: int = 13, dot: bool = 
 # ---------------------------------------------------------------------------------------------- header
 def header() -> str:
     w, h = 1200, 380
-    rnd = random.Random(7)
-    nodes = []
-    while len(nodes) < 22:
-        x, y = rnd.uniform(720, 1150), rnd.uniform(48, 330)
-        if all(math.dist((x, y), n) > 62 for n in nodes):
-            nodes.append((x, y))
-    edges = set()
-    for i, a in enumerate(nodes):
-        near = sorted(range(len(nodes)), key=lambda j: math.dist(a, nodes[j]))[1:4]
-        for j in near:
-            edges.add(tuple(sorted((i, j))))
-    edges = sorted(edges)
-
-    net = []
-    for k, (i, j) in enumerate(edges):
-        (x1, y1), (x2, y2) = nodes[i], nodes[j]
-        net.append(
-            f'<line class="flow" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-            f'stroke="url(#edge)" stroke-width="1.2" style="animation-delay:-{k * 0.37 % 3:.2f}s"/>'
-        )
-    for k, (i, j) in enumerate(edges[::3]):
-        (x1, y1), (x2, y2) = nodes[i], nodes[j]
-        color = [CYAN, VIOLET, MAGENTA][k % 3]
-        net.append(
-            f'<circle r="2.6" fill="{color}" filter="url(#softglow)">'
-            f'<animateMotion dur="{2.2 + k % 4 * 0.6:.1f}s" repeatCount="indefinite" begin="-{k * 0.5:.1f}s" '
-            f'path="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"/></circle>'
-        )
-    for k, (x, y) in enumerate(nodes):
-        r = 3 + (k % 3)
-        color = [CYAN, VIOLET, MAGENTA, CYAN][k % 4]
-        net.append(
-            f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}" filter="url(#glow)" '
-            f'style="animation-delay:-{k * 0.29:.2f}s;transform-origin:{x:.1f}px {y:.1f}px"/>'
-        )
+    net = neural_bg(70, 1150, 46, 340, [4, 7, 9, 10, 10, 9, 10, 7, 4], seed=7, pulses=18)
 
     chips = []
     x = 60
@@ -153,6 +179,8 @@ def header() -> str:
   <radialGradient id="aura2" cx="0.85" cy="0.9" r="0.6"><stop offset="0" stop-color="#00F7FF" stop-opacity="0.22"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0"/></radialGradient>
   <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00F7FF" stop-opacity="0"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0.09"/></linearGradient>
   <clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
+  <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.75" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="netmask"><rect width="{w}" height="{h}" fill="url(#fadeL)"/></mask>
 </defs>
 <style>
   .flow {{ stroke-dasharray: 4 9; animation: flow 3s linear infinite; opacity: .7 }}
@@ -168,23 +196,24 @@ def header() -> str:
   .shine {{ animation: shine 6s ease-in-out infinite }}
   @keyframes shine {{ 0%,100% {{ opacity: 1 }} 50% {{ opacity: .78 }} }}
 </style>
-{panel(w, h)}
+{panel(w, h, grid=False)}
 <g clip-path="url(#card)">
   <rect width="{w}" height="{h}" fill="url(#aura1)"/>
   <rect width="{w}" height="{h}" fill="url(#aura2)"/>
+  <g mask="url(#netmask)">{net}</g>
   <rect class="scan" x="0" y="0" width="{w}" height="90" fill="url(#scan)"/>
-  {''.join(net)}
 </g>
 {hud_corners(w, h)}
-<text x="{w - 40}" y="44" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">neural-core: active  //  build 2026</text>
+<text x="{w - 40}" y="30" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">input → hidden layers → output</text>
+<rect x="40" y="56" width="640" height="290" rx="16" fill="{BG}" fill-opacity="0.55"/>
 <g class="rise" style="animation-delay:.1s">
   <text x="60" y="88" font-family="{MONO}" font-size="16" fill="{CYAN}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
 </g>
 <g class="rise" style="animation-delay:.3s">
   <text x="58" y="168" font-family="{SANS}" font-weight="800" font-size="70" fill="{TEXT}" letter-spacing="2">MOHAMMAD</text>
 </g>
-<g class="rise shine" style="animation-delay:.5s">
-  <text x="58" y="242" font-family="{SANS}" font-weight="800" font-size="70" fill="url(#brand)" letter-spacing="2" filter="url(#softglow)">DANIYAL</text>
+<g class="rise" style="animation-delay:.5s">
+  <text x="58" y="242" font-family="{SANS}" font-weight="800" font-size="70" fill="{TEXT}" letter-spacing="2">DANIYAL</text>
 </g>
 <g class="rise" style="animation-delay:.7s">
   <text x="60" y="280" font-family="{SANS}" font-size="19" fill="{DIM}">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
@@ -314,6 +343,7 @@ def network() -> str:
     body = f"""
 <defs>{GLOW}
   <radialGradient id="core" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#2A1B5E"/><stop offset="1" stop-color="#0B0F1D"/></radialGradient>
+  <clipPath id="sg"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
   <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
@@ -324,7 +354,8 @@ def network() -> str:
   .halo {{ animation: halo 3s ease-in-out infinite; transform-origin: {cx}px {cy}px }}
   @keyframes halo {{ 0%,100% {{ transform: scale(1); opacity: .9 }} 50% {{ transform: scale(1.18); opacity: .5 }} }}
 </style>
-{panel(w, h)}
+{panel(w, h, grid=False)}
+<g clip-path="url(#sg)" opacity="0.45">{neural_bg(40, 1160, 70, 450, [5, 8, 9, 9, 9, 9, 8, 5], seed=21, edge_op=0.7, pulses=8, node_r=3.2)}</g>
 {hud_corners(w, h)}
 <text x="40" y="46" font-family="{MONO}" font-size="14" fill="{CYAN}" letter-spacing="3">// MULTI-AGENT SKILL GRAPH</text>
 <text x="{w - 40}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">1 orchestrator · 8 specialist agents</text>
@@ -362,14 +393,17 @@ def card(i: int, title: str, status: str, status_color: str, desc: str, tags: li
   <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F7FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F7FF" stop-opacity="0.95"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0"/></linearGradient>
   <radialGradient id="aura" cx="0.95" cy="0" r="0.8"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.28"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
   <clipPath id="c"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
+  <linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0.75"/></linearGradient>
+  <mask id="nm"><rect width="{w}" height="{h}" fill="url(#fadeR)"/></mask>
 </defs>
 <style>
   .blink {{ animation: blink 1.2s steps(2,start) infinite }}
   @keyframes blink {{ to {{ visibility: hidden }} }}
 </style>
-{panel(w, h)}
+{panel(w, h, grid=False)}
 <g clip-path="url(#c)">
   <rect width="{w}" height="{h}" fill="url(#aura)"/>
+  <g mask="url(#nm)">{neural_bg(40, 570, 26, 280, [3, 5, 6, 6, 5, 3], seed=100 + i, edge_op=0.8, pulses=5, node_r=3.4)}</g>
   <rect y="0" width="160" height="2.5" fill="url(#sweep)">
     <animate attributeName="x" values="-170;{w + 10}" dur="3.6s" begin="-{i * 0.7:.1f}s" repeatCount="indefinite"/></rect>
   <rect y="{h - 3}" width="160" height="2.5" fill="url(#sweep)">
