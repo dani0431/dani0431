@@ -16,15 +16,15 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
-BG = "#0A0E19"
-PANEL = "#0D1322"
-CYAN = "#00F7FF"
-VIOLET = "#8B5CF6"
-MAGENTA = "#FF3CAC"
-GREEN = "#3DFFA2"
-TEXT = "#E6F1FF"
-DIM = "#7D8DA6"
-LINE = "#1C2742"
+BG = "#0F1115"
+PANEL = "#161920"
+GOLD = "#C9A96E"  # champagne gold (primary accent)
+STEEL = "#8FA3BF"  # soft steel blue
+SAGE = "#9FB5A8"  # muted sage
+GREEN = "#8DBF9A"
+TEXT = "#EEEAE3"
+DIM = "#8C929C"
+LINE = "#262A33"
 
 MONO = "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace"
 SANS = "'Segoe UI','Inter','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -44,25 +44,25 @@ def svg(w: int, h: int, body: str, label: str) -> str:
 
 GLOW = """
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-  <feGaussianBlur stdDeviation="4" result="b"/>
+  <feGaussianBlur stdDeviation="2.2" result="b"/>
   <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
 <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
-  <feGaussianBlur stdDeviation="2" result="b"/>
+  <feGaussianBlur stdDeviation="1.1" result="b"/>
   <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="#00F7FF" stop-opacity="0.9"/>
-  <stop offset="0.5" stop-color="#8B5CF6" stop-opacity="0.5"/>
-  <stop offset="1" stop-color="#FF3CAC" stop-opacity="0.8"/>
+  <stop offset="0" stop-color="#C9A96E" stop-opacity="0.9"/>
+  <stop offset="0.5" stop-color="#8FA3BF" stop-opacity="0.5"/>
+  <stop offset="1" stop-color="#9FB5A8" stop-opacity="0.8"/>
 </linearGradient>
 <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="#00F7FF"/>
-  <stop offset="0.55" stop-color="#8B5CF6"/>
-  <stop offset="1" stop-color="#FF3CAC"/>
+  <stop offset="0" stop-color="#C9A96E"/>
+  <stop offset="0.55" stop-color="#8FA3BF"/>
+  <stop offset="1" stop-color="#9FB5A8"/>
 </linearGradient>
 <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-  <path d="M36 0H0V36" fill="none" stroke="#1A2440" stroke-width="1"/>
+  <path d="M36 0H0V36" fill="none" stroke="#1D2027" stroke-width="1"/>
 </pattern>
 """
 
@@ -75,7 +75,7 @@ def panel(w: int, h: int, rx: int = 18, grid: bool = True) -> str:
     return out
 
 
-def hud_corners(w: int, h: int, pad: int = 14, size: int = 22, color: str = CYAN) -> str:
+def hud_corners(w: int, h: int, pad: int = 14, size: int = 22, color: str = GOLD) -> str:
     p, s = pad, size
     d = (
         f"M{p} {p + s}V{p}H{p + s} M{w - p - s} {p}H{w - p}V{p + s} "
@@ -103,7 +103,7 @@ def neural_bg(
                 wgt = rnd.random()
                 if wgt < 0.3:
                     continue
-                color = CYAN if rnd.random() < 0.55 else VIOLET
+                color = GOLD if rnd.random() < 0.55 else STEEL
                 links.append(
                     f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" stroke="{color}" '
                     f'stroke-opacity="{(0.04 + 0.2 * wgt) * edge_op:.3f}" stroke-width="{0.5 + 0.9 * wgt:.2f}"/>'
@@ -114,7 +114,7 @@ def neural_bg(
     for p in range(pulses):
         idx = rnd.randrange(len(pos[0]))
         offset = rnd.uniform(0, cycle)
-        color = [CYAN, VIOLET, MAGENTA][p % 3]
+        color = [GOLD, STEEL, SAGE][p % 3]
         for c in range(cols - 1):
             nxt = rnd.randrange(len(pos[c + 1]))
             (ax, ay), (bx, by) = pos[c][idx], pos[c + 1][nxt]
@@ -130,7 +130,7 @@ def neural_bg(
             idx = nxt
     nodes = []
     for c, col in enumerate(pos):
-        color = [CYAN, VIOLET, MAGENTA][c % 3] if c not in (0, cols - 1) else CYAN
+        color = [GOLD, STEEL, SAGE][c % 3] if c not in (0, cols - 1) else GOLD
         for i, (x, y) in enumerate(col):
             nodes.append(
                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{node_r}" fill="{BG}" stroke="{color}" stroke-opacity="{0.55 * edge_op + 0.2:.2f}" stroke-width="1.3"/>'
@@ -168,17 +168,17 @@ def header() -> str:
 
     chips = []
     x = 60
-    for text, color, dot in [("SYSTEM ONLINE", GREEN, True), ("LLMs · RAG · VISION · NLP", CYAN, False), ("ISLAMABAD · PK", VIOLET, False)]:
+    for text, color, dot in [("SYSTEM ONLINE", GREEN, True), ("LLMs · RAG · VISION · NLP", GOLD, False), ("ISLAMABAD · PK", STEEL, False)]:
         c, cw = chip(x, 252, text, color, dot=dot)
         chips.append(c)
         x += cw + 12
 
     body = f"""
 <defs>{GLOW}
-  <radialGradient id="aura1" cx="0.15" cy="0.1" r="0.7"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
-  <radialGradient id="aura2" cx="0.85" cy="0.9" r="0.6"><stop offset="0" stop-color="#00F7FF" stop-opacity="0.22"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0"/></radialGradient>
-  <linearGradient id="textfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A0E19" stop-opacity="0.9"/><stop offset="0.5" stop-color="#0A0E19" stop-opacity="0.6"/><stop offset="0.66" stop-color="#0A0E19" stop-opacity="0"/></linearGradient>
-  <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00F7FF" stop-opacity="0"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0.09"/></linearGradient>
+  <radialGradient id="aura1" cx="0.15" cy="0.1" r="0.7"><stop offset="0" stop-color="#8FA3BF" stop-opacity="0.35"/><stop offset="1" stop-color="#8FA3BF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="aura2" cx="0.85" cy="0.9" r="0.6"><stop offset="0" stop-color="#C9A96E" stop-opacity="0.22"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="textfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F1115" stop-opacity="0.9"/><stop offset="0.5" stop-color="#0F1115" stop-opacity="0.6"/><stop offset="0.66" stop-color="#0F1115" stop-opacity="0"/></linearGradient>
+  <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A96E" stop-opacity="0"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0.09"/></linearGradient>
   <clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
   <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.74" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="netmask"><rect width="{w}" height="{h}" fill="url(#fadeL)"/></mask>
@@ -208,102 +208,21 @@ def header() -> str:
 <text x="{w - 40}" y="30" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">input → hidden layers → output</text>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#textfade)"/>
 <g class="rise" style="animation-delay:.1s">
-  <text x="60" y="88" font-family="{MONO}" font-size="15" fill="{CYAN}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
+  <text x="60" y="88" font-family="{MONO}" font-size="15" fill="{GOLD}" letter-spacing="4">&lt;/&gt; AGENTIC AI ENGINEER</text>
 </g>
 <g class="rise" style="animation-delay:.3s">
   <text x="58" y="164" font-family="{SANS}" font-weight="800" font-size="58" fill="{TEXT}" textLength="640" lengthAdjust="spacingAndGlyphs">MOHAMMAD DANIYAL</text>
 </g>
 <g class="rise" style="animation-delay:.5s">
-  <rect x="60" y="186" width="56" height="3" rx="1.5" fill="{CYAN}"/>
-  <rect x="122" y="186" width="18" height="3" rx="1.5" fill="{VIOLET}"/>
+  <rect x="60" y="186" width="56" height="3" rx="1.5" fill="{GOLD}"/>
+  <rect x="122" y="186" width="18" height="3" rx="1.5" fill="{STEEL}"/>
 </g>
 <g class="rise" style="animation-delay:.7s">
-  <text x="60" y="226" font-family="{SANS}" font-size="19" fill="#A9B6CC">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
+  <text x="60" y="226" font-family="{SANS}" font-size="19" fill="#B4B8BF">Designing autonomous multi-agent systems that plan, reason &amp; act.</text>
 </g>
 <g class="rise" style="animation-delay:.9s">{''.join(chips)}</g>
 """
     return svg(w, h, body, "Mohammad Daniyal — Agentic AI Engineer")
-
-
-# -------------------------------------------------------------------------------------------- terminal
-def terminal() -> str:
-    w, h = 1200, 420
-    cycle = 18.0
-    lines = [
-        [("$ ", GREEN), ("python", TEXT), (" -m daniyal.agents run ", DIM), ('--goal "ship intelligent products"', CYAN)],
-        [("[orchestrator] ", VIOLET), ("▸ decomposing goal into 6 sub-tasks", TEXT), (" ......... ", DIM), ("ok", GREEN)],
-        [("[planner]      ", CYAN), ("▸ drafting a LangGraph task graph", TEXT), (" ............ ", DIM), ("✓", GREEN)],
-        [("[rag-memory]   ", MAGENTA), ("▸ retrieving context from vector store", TEXT), (" ....... ", DIM), ("✓", GREEN)],
-        [("[vision]       ", CYAN), ("▸ reading images & floor plans", TEXT), (" ............... ", DIM), ("✓", GREEN)],
-        [("[coder]        ", VIOLET), ("▸ FastAPI + Next.js + three.js", TEXT), (" ............... ", DIM), ("✓", GREEN)],
-        [("[critic]       ", MAGENTA), ("▸ evaluating output against the goal", TEXT), (" ......... ", DIM), ("✓", GREEN)],
-        [("✔ ", GREEN), ("mission complete", GREEN), ("  ·  ", DIM), ("human in the loop: ", DIM), ("approved", CYAN)],
-    ]
-    size = 17
-    cw = size * MONO_W
-    y0, step = 104, 36
-    out = []
-    clips = []
-    t = 0.6
-    for i, parts in enumerate(lines):
-        y = y0 + i * step
-        n = sum(len(p) for p, _ in parts)
-        full = n * cw + 20
-        dur = 1.4 if i == 0 else 0.9
-        k0, k1 = t / cycle, (t + dur) / cycle
-        clips.append(
-            f'<clipPath id="l{i}"><rect x="36" y="{y - size - 4}" height="{size + 12}" width="0">'
-            f'<animate attributeName="width" dur="{cycle}s" repeatCount="indefinite" calcMode="linear" '
-            f'values="0;0;{full:.0f};{full:.0f};0" keyTimes="0;{k0:.3f};{k1:.3f};0.95;1"/></rect></clipPath>'
-        )
-        spans = "".join(f'<tspan fill="{c}">{e(p)}</tspan>' for p, c in parts)
-        out.append(
-            f'<text x="40" y="{y}" font-family="{MONO}" font-size="{size}" xml:space="preserve" '
-            f'clip-path="url(#l{i})">{spans}</text>'
-        )
-        t += dur + (0.5 if i == 0 else 0.35)
-    last_y = y0 + (len(lines) - 1) * step
-    last_n = sum(len(p) for p, _ in lines[-1])
-    kc = t / cycle
-    cursor = (
-        f'<rect x="{40 + last_n * cw + 6:.0f}" y="{last_y - size + 2}" width="10" height="{size + 2}" fill="{CYAN}" opacity="0">'
-        f'<animate attributeName="opacity" dur="{cycle}s" repeatCount="indefinite" '
-        f'values="0;0;1;0;1;0;1;0;1;0;0" keyTimes="0;{kc:.3f};{kc + 0.03:.3f};{kc + 0.07:.3f};{kc + 0.11:.3f};{kc + 0.15:.3f};'
-        f'{kc + 0.19:.3f};{kc + 0.23:.3f};{min(kc + 0.27, 0.93):.3f};0.95;1"/></rect>'
-    )
-    # live side meter: agent load bars
-    bars = []
-    for i in range(6):
-        x = 1010 + i * 26
-        hgt = 40 + (i * 37) % 60
-        bars.append(
-            f'<rect x="{x}" y="{330 - hgt}" width="14" height="{hgt}" rx="3" fill="url(#bar)">'
-            f'<animate attributeName="height" values="{hgt};{hgt * 0.4:.0f};{hgt}" dur="{1.6 + i * 0.3:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y" values="{330 - hgt};{330 - hgt * 0.4:.0f};{330 - hgt}" dur="{1.6 + i * 0.3:.1f}s" repeatCount="indefinite"/></rect>'
-        )
-
-    body = f"""
-<defs>{GLOW}
-  {''.join(clips)}
-  <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00F7FF"/></linearGradient>
-</defs>
-{panel(w, h, grid=False)}
-<rect x="1" y="1" width="{w - 2}" height="50" rx="18" fill="{PANEL}"/>
-<rect x="1" y="34" width="{w - 2}" height="17" fill="{PANEL}"/>
-<line x1="1" y1="51" x2="{w - 1}" y2="51" stroke="{LINE}"/>
-<circle cx="32" cy="26" r="7" fill="#FF5F57"/><circle cx="56" cy="26" r="7" fill="#FEBC2E"/><circle cx="80" cy="26" r="7" fill="#28C840"/>
-<text x="{w / 2}" y="31" text-anchor="middle" font-family="{MONO}" font-size="14" fill="{DIM}">agent-runtime — orchestrator.py</text>
-<text x="{w - 32}" y="31" text-anchor="end" font-family="{MONO}" font-size="12" fill="{GREEN}">● live</text>
-{''.join(out)}
-{cursor}
-<g opacity="0.95">
-  <text x="1010" y="160" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">AGENT LOAD</text>
-  <line x1="1006" y1="334" x2="1166" y2="334" stroke="{LINE}"/>
-  {''.join(bars)}
-  <text x="1010" y="356" font-family="{MONO}" font-size="11" fill="{DIM}">pln rag vis cod crt gen</text>
-</g>
-"""
-    return svg(w, h, body, "Agent runtime: an orchestrator coordinating planner, RAG, vision, coder and critic agents")
 
 
 # --------------------------------------------------------------------------------------------- network
@@ -311,14 +230,14 @@ def network() -> str:
     w, h = 1200, 480
     cx, cy = 600, 255
     agents = [
-        ("PLANNER", "LangGraph · task graphs", CYAN),
-        ("RAG / MEMORY", "vector search · retrieval", VIOLET),
-        ("VISION", "OpenCV · CNNs · CV", MAGENTA),
-        ("LANGUAGE", "NLP · Transformers", CYAN),
-        ("GENERATOR", "LLMs · GenAI · multimodal", VIOLET),
-        ("CODER", "Python · C++ · TypeScript", MAGENTA),
-        ("TOOLS", "FastAPI · REST · SQL", CYAN),
-        ("CRITIC", "evals · checks · review", VIOLET),
+        ("PLANNER", "LangGraph · task graphs", GOLD),
+        ("RAG / MEMORY", "vector search · retrieval", STEEL),
+        ("VISION", "OpenCV · CNNs · CV", SAGE),
+        ("LANGUAGE", "NLP · Transformers", GOLD),
+        ("GENERATOR", "LLMs · GenAI · multimodal", STEEL),
+        ("CODER", "Python · C++ · TypeScript", SAGE),
+        ("TOOLS", "FastAPI · REST · SQL", GOLD),
+        ("CRITIC", "evals · checks · review", STEEL),
     ]
     edges, packets, boxes = [], [], []
     for k, (name, sub, color) in enumerate(agents):
@@ -344,9 +263,9 @@ def network() -> str:
 
     body = f"""
 <defs>{GLOW}
-  <radialGradient id="core" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#2A1B5E"/><stop offset="1" stop-color="#0B0F1D"/></radialGradient>
+  <radialGradient id="core" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#2A2620"/><stop offset="1" stop-color="#111318"/></radialGradient>
   <clipPath id="sg"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
-  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8FA3BF" stop-opacity="0.35"/><stop offset="1" stop-color="#8FA3BF" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
   .flow {{ stroke-dasharray: 5 8; animation: flow 2.4s linear infinite }}
@@ -359,18 +278,18 @@ def network() -> str:
 {panel(w, h, grid=False)}
 <g clip-path="url(#sg)" opacity="0.45">{neural_bg(40, 1160, 70, 450, [5, 8, 9, 9, 9, 9, 8, 5], seed=21, edge_op=0.7, pulses=8, node_r=3.2)}</g>
 {hud_corners(w, h)}
-<text x="40" y="46" font-family="{MONO}" font-size="14" fill="{CYAN}" letter-spacing="3">// MULTI-AGENT SKILL GRAPH</text>
+<text x="40" y="46" font-family="{MONO}" font-size="14" fill="{GOLD}" letter-spacing="3">// MULTI-AGENT SKILL GRAPH</text>
 <text x="{w - 40}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">1 orchestrator · 8 specialist agents</text>
 {''.join(edges)}
 {''.join(packets)}
 <circle class="halo" cx="{cx}" cy="{cy}" r="120" fill="url(#halo)"/>
-<circle cx="{cx}" cy="{cy}" r="98" fill="none" stroke="{VIOLET}" stroke-opacity="0.6" stroke-dasharray="3 9" stroke-width="2">
+<circle cx="{cx}" cy="{cy}" r="98" fill="none" stroke="{STEEL}" stroke-opacity="0.6" stroke-dasharray="3 9" stroke-width="2">
   <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="24s" repeatCount="indefinite"/></circle>
-<circle cx="{cx}" cy="{cy}" r="82" fill="none" stroke="{CYAN}" stroke-opacity="0.7" stroke-dasharray="40 14 6 14" stroke-width="2">
+<circle cx="{cx}" cy="{cy}" r="82" fill="none" stroke="{GOLD}" stroke-opacity="0.7" stroke-dasharray="40 14 6 14" stroke-width="2">
   <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>
 <circle cx="{cx}" cy="{cy}" r="66" fill="url(#core)" stroke="url(#edge)" stroke-width="2" filter="url(#softglow)"/>
 <text x="{cx}" y="{cy - 4}" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="14" fill="{TEXT}" letter-spacing="2">ORCHESTRATOR</text>
-<text x="{cx}" y="{cy + 18}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{CYAN}" letter-spacing="2">LLM CORE</text>
+<text x="{cx}" y="{cy + 18}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{GOLD}" letter-spacing="2">LLM CORE</text>
 {''.join(boxes)}
 """
     return svg(w, h, body, "Skill graph: an LLM orchestrator connected to planner, RAG, vision, language, generator, coder, tools and critic agents")
@@ -381,19 +300,19 @@ def card(i: int, title: str, status: str, status_color: str, desc: str, tags: li
     w, h = 600, 300
     lines = textwrap.wrap(desc, 60)[:3]
     desc_svg = "".join(
-        f'<text x="34" y="{138 + n * 25}" font-family="{SANS}" font-size="16" fill="#A9B6CC">{e(line)}</text>'
+        f'<text x="34" y="{138 + n * 25}" font-family="{SANS}" font-size="16" fill="#B4B8BF">{e(line)}</text>'
         for n, line in enumerate(lines)
     )
     tag_svg, x = [], 34
-    for t, color in zip(tags, [CYAN, VIOLET, MAGENTA, CYAN, VIOLET]):
+    for t, color in zip(tags, [GOLD, STEEL, SAGE, GOLD, STEEL]):
         c, tw = chip(x, 236, t, color, size=12)
         tag_svg.append(c)
         x += tw + 8
     st, sw = chip(0, 0, status, status_color, size=11, dot=True)
     body = f"""
 <defs>{GLOW}
-  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F7FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F7FF" stop-opacity="0.95"/><stop offset="1" stop-color="#00F7FF" stop-opacity="0"/></linearGradient>
-  <radialGradient id="aura" cx="0.95" cy="0" r="0.8"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.28"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A96E" stop-opacity="0"/><stop offset="0.5" stop-color="#C9A96E" stop-opacity="0.95"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>
+  <radialGradient id="aura" cx="0.95" cy="0" r="0.8"><stop offset="0" stop-color="#8FA3BF" stop-opacity="0.28"/><stop offset="1" stop-color="#8FA3BF" stop-opacity="0"/></radialGradient>
   <clipPath id="c"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath>
   <linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0.75"/></linearGradient>
   <mask id="nm"><rect width="{w}" height="{h}" fill="url(#fadeR)"/></mask>
@@ -412,14 +331,14 @@ def card(i: int, title: str, status: str, status_color: str, desc: str, tags: li
     <animate attributeName="x" values="{w + 10};-170" dur="4.2s" begin="-{i * 0.9:.1f}s" repeatCount="indefinite"/></rect>
 </g>
 <text x="{w - 30}" y="92" text-anchor="end" font-family="{SANS}" font-weight="800" font-size="84" fill="{TEXT}" fill-opacity="0.05">{i:02d}</text>
-<polygon points="44,38 56,45 56,59 44,66 32,59 32,45" fill="none" stroke="{CYAN}" stroke-width="2" filter="url(#softglow)"/>
-<circle cx="44" cy="52" r="3.5" fill="{CYAN}"/>
+<polygon points="44,38 56,45 56,59 44,66 32,59 32,45" fill="none" stroke="{GOLD}" stroke-width="2" filter="url(#softglow)"/>
+<circle cx="44" cy="52" r="3.5" fill="{GOLD}"/>
 <text x="70" y="57" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">PROJECT_{i:02d}</text>
 <g transform="translate({w - 34 - sw:.0f} 36)">{st}</g>
 <text x="34" y="104" font-family="{SANS}" font-weight="800" font-size="25" fill="{TEXT}" letter-spacing="0.5">{e(title)}</text>
 {desc_svg}
 {''.join(tag_svg)}
-<text x="{w - 32}" y="{h - 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{CYAN}" letter-spacing="1">{e(cta)} ↗</text>
+<text x="{w - 32}" y="{h - 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{GOLD}" letter-spacing="1">{e(cta)} ↗</text>
 """
     return svg(w, h, body, f"{title}: {desc}")
 
@@ -432,12 +351,12 @@ def section(num: int, title: str, note: str) -> str:
     line_x = tx + len(title) * (size * MONO_W + 3) + 24
     body = f"""
 <defs>{GLOW}
-  <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F7FF" stop-opacity="0.8"/><stop offset="0.6" stop-color="#8B5CF6" stop-opacity="0.4"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A96E" stop-opacity="0.8"/><stop offset="0.6" stop-color="#8FA3BF" stop-opacity="0.4"/><stop offset="1" stop-color="#8FA3BF" stop-opacity="0"/></linearGradient>
   <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 </defs>
-<polygon points="34,22 50,31 50,49 34,58 18,49 18,31" fill="{VIOLET}" fill-opacity="0.12" stroke="{CYAN}" stroke-width="2" filter="url(#softglow)"/>
-<text x="34" y="45" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="13" fill="{CYAN}">{num:02d}</text>
-<text x="68" y="48" font-family="{MONO}" font-size="18" fill="{VIOLET}">//</text>
+<polygon points="34,22 50,31 50,49 34,58 18,49 18,31" fill="{STEEL}" fill-opacity="0.12" stroke="{GOLD}" stroke-width="2" filter="url(#softglow)"/>
+<text x="34" y="45" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="13" fill="{GOLD}">{num:02d}</text>
+<text x="68" y="48" font-family="{MONO}" font-size="18" fill="{STEEL}">//</text>
 <text x="{tx}" y="48" font-family="{MONO}" font-weight="700" font-size="{size}" fill="{TEXT}" letter-spacing="3">{e(title)}</text>
 <rect x="{line_x:.0f}" y="40" width="{w - line_x - 20:.0f}" height="1.5" fill="url(#ln)"/>
 <rect y="39" width="90" height="3.5" fill="url(#gl)" opacity="0.8">
@@ -445,27 +364,6 @@ def section(num: int, title: str, note: str) -> str:
 <text x="{w - 20}" y="66" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">{e(note)}</text>
 """
     return svg(w, h, body, title)
-
-
-def footer() -> str:
-    w, h = 1200, 150
-    waves = []
-    for k, (color, amp, per, dur) in enumerate([(CYAN, 18, 220, 6), (VIOLET, 26, 300, 8), (MAGENTA, 12, 160, 5)]):
-        pts = " ".join(f"{x},{90 + amp * math.sin((x / per) * 2 * math.pi + k):.1f}" for x in range(-400, w + 401, 10))
-        waves.append(
-            f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-opacity="0.55" stroke-width="1.6">'
-            f'<animateTransform attributeName="transform" type="translate" values="0 0;{-per} 0" dur="{dur}s" repeatCount="indefinite"/></polyline>'
-        )
-    body = f"""
-<defs>{GLOW}<clipPath id="c"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/></clipPath></defs>
-<style>.blink {{ animation: blink 1.1s steps(2,start) infinite }} @keyframes blink {{ to {{ visibility: hidden }} }}</style>
-{panel(w, h, grid=False)}
-<g clip-path="url(#c)" filter="url(#softglow)">{''.join(waves)}</g>
-<text x="{w / 2}" y="44" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{TEXT}" letter-spacing="4">// END OF TRANSMISSION</text>
-<rect class="blink" x="{w / 2 + 196}" y="31" width="10" height="17" fill="{CYAN}"/>
-<text x="{w / 2}" y="134" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">thanks for visiting · let's build something intelligent</text>
-"""
-    return svg(w, h, body, "End of transmission — thanks for visiting")
 
 
 def pill(label: str, value: str, color: str, icon: str) -> str:
@@ -492,25 +390,25 @@ def pill(label: str, value: str, color: str, icon: str) -> str:
 
 
 PILLS = [
-    ("portfolio", "PORTFOLIO", "mohammad-daniyal.vercel.app ↗", CYAN, "globe"),
-    ("focus", "FOCUS", "Agentic AI · LLMs", VIOLET, "chip"),
-    ("location", "BASED IN", "Islamabad, PK", MAGENTA, "pin"),
+    ("portfolio", "PORTFOLIO", "mohammad-daniyal.vercel.app ↗", GOLD, "globe"),
+    ("focus", "FOCUS", "Agentic AI · LLMs", STEEL, "chip"),
+    ("location", "BASED IN", "Islamabad, PK", SAGE, "pin"),
 ]
 
 CARDS = [
-    ("AI HOME PLANNER", "PRIVATE · DEMO ON REQUEST", VIOLET,
+    ("AI HOME PLANNER", "PRIVATE · DEMO ON REQUEST", STEEL,
      "Twenty specialist LangGraph agents draft furnished CAD plans, elevations, MEP layouts and a walkable 3D home, then check it and export PDF & DXF.",
      ["LangGraph", "FastAPI", "Next.js", "three.js"], "PORTFOLIO"),
     ("AI-TECH BUSINESS ANALYZER", "LIVE", GREEN,
      "Upload sales, expenses, marketing and stock files to get interactive dashboards, AI-written insights and PDF / Excel reports.",
      ["Python", "PostgreSQL", "React", "LLM"], "LIVE DEMO"),
-    ("BUSINESS ANALYSIS DASHBOARD", "OPEN SOURCE", CYAN,
+    ("BUSINESS ANALYSIS DASHBOARD", "OPEN SOURCE", GOLD,
      "Profiles any CSV or Excel file, sends a compact summary (never the raw data) to Claude for structured insights and charts it with Plotly.",
      ["Python", "Plotly", "Claude API"], "VIEW REPO"),
-    ("MUSHROOM CLASSIFIER", "OPEN SOURCE", CYAN,
+    ("MUSHROOM CLASSIFIER", "OPEN SOURCE", GOLD,
      "Machine-learning web app that helps foragers tell edible from poisonous mushrooms by their physical characteristics.",
      ["Python", "Machine Learning", "Jupyter"], "VIEW REPO"),
-    ("REAL-TIME SIGNAL BOT", "OPEN SOURCE", CYAN,
+    ("REAL-TIME SIGNAL BOT", "OPEN SOURCE", GOLD,
      "Live WebSocket candle feed, a multi-indicator technical-analysis engine and UP / DOWN / WAIT signals with confidence on a live dashboard.",
      ["WebSockets", "Real-time", "Dashboard"], "VIEW REPO"),
     ("EXPLORE MORE", "ONLINE", GREEN,
@@ -520,21 +418,17 @@ CARDS = [
 
 SECTIONS = [
     ("identity", "IDENTITY", "whoami"),
-    ("runtime", "AGENT_RUNTIME", "orchestrator.py · live"),
     ("skills", "SKILL_GRAPH", "how I build AI systems"),
     ("stack", "TECH_STACK", "tools of the trade"),
     ("projects", "MISSIONS", "selected projects"),
     ("telemetry", "TELEMETRY", "github stats · auto-updated"),
-    ("activity", "ACTIVITY_STREAM", "contribution graph"),
 ]
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "header.svg").write_text(header(), encoding="utf-8")
-    (OUT / "agent-terminal.svg").write_text(terminal(), encoding="utf-8")
     (OUT / "skill-graph.svg").write_text(network(), encoding="utf-8")
-    (OUT / "footer.svg").write_text(footer(), encoding="utf-8")
     for n, (slug, title, note) in enumerate(SECTIONS, 1):
         (OUT / f"section-{slug}.svg").write_text(section(n, title, note), encoding="utf-8")
     for slug, *args in PILLS:

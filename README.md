@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=00F7FF&center=true&vCenter=true&width=700&height=40&lines=%3E+initializing+agentic+core...;%3E+loading+LLMs%2C+RAG%2C+vision+and+NLP+modules...;%3E+spawning+multi-agent+orchestrator...;%3E+status%3A+ready+to+build+intelligent+products" alt="Initializing agentic core" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=C9A96E&center=true&vCenter=true&width=700&height=40&lines=%3E+initializing+agentic+core...;%3E+loading+LLMs%2C+RAG%2C+vision+and+NLP+modules...;%3E+spawning+multi-agent+orchestrator...;%3E+status%3A+ready+to+build+intelligent+products" alt="Initializing agentic core" />
 </p>
 
 <p align="center">
   <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/pill-portfolio.svg" height="36" alt="Portfolio: mohammad-daniyal.vercel.app" /></a>&nbsp;
   <img src="assets/pill-focus.svg" height="36" alt="Focus: Agentic AI and LLMs" />&nbsp;
   <img src="assets/pill-location.svg" height="36" alt="Based in Islamabad, Pakistan" />&nbsp;
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=dani0431.dani0431&left_text=VISITORS&left_color=%230A0E19&right_color=%231C2742" height="30" alt="Visitors" />
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=dani0431.dani0431&left_text=VISITORS&left_color=%230F1115&right_color=%23262A33" height="30" alt="Visitors" />
 </p>
 
 <!-- ══════════════════════════ 01 · IDENTITY ══════════════════════════ -->
@@ -30,22 +30,15 @@ current_task: "AI Home Planner — 20 agents that design a house end to end"
 objective:    "Turn research-grade AI into products people actually use."
 ```
 
-<!-- ══════════════════════════ 02 · AGENT RUNTIME ══════════════════════════ -->
-<img src="assets/section-runtime.svg" width="100%" alt="02 Agent runtime" />
-
-<p align="center">
-  <img src="assets/agent-terminal.svg" width="100%" alt="An orchestrator coordinating planner, RAG, vision, coder and critic agents" />
-</p>
-
-<!-- ══════════════════════════ 03 · SKILL GRAPH ══════════════════════════ -->
-<img src="assets/section-skills.svg" width="100%" alt="03 Skill graph" />
+<!-- ══════════════════════════ 02 · SKILL GRAPH ══════════════════════════ -->
+<img src="assets/section-skills.svg" width="100%" alt="02 Skill graph" />
 
 <p align="center">
   <img src="assets/skill-graph.svg" width="100%" alt="Multi-agent skill graph" />
 </p>
 
-<!-- ══════════════════════════ 04 · TECH STACK ══════════════════════════ -->
-<img src="assets/section-stack.svg" width="100%" alt="04 Tech stack" />
+<!-- ══════════════════════════ 03 · TECH STACK ══════════════════════════ -->
+<img src="assets/section-stack.svg" width="100%" alt="03 Tech stack" />
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=python,cpp,ts,js,pytorch,tensorflow,sklearn,opencv&theme=dark" alt="Languages and AI" /><br/>
@@ -53,18 +46,18 @@ objective:    "Turn research-grade AI into products people actually use."
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/LangGraph-0A0E19?style=for-the-badge&logo=langchain&logoColor=00F7FF" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/LLMs-0A0E19?style=for-the-badge&logo=openai&logoColor=8B5CF6" alt="LLMs" />
-  <img src="https://img.shields.io/badge/Claude_API-0A0E19?style=for-the-badge&logo=anthropic&logoColor=FF3CAC" alt="Claude API" />
-  <img src="https://img.shields.io/badge/Hugging_Face-0A0E19?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face" />
-  <img src="https://img.shields.io/badge/Pandas-0A0E19?style=for-the-badge&logo=pandas&logoColor=00F7FF" alt="Pandas" />
-  <img src="https://img.shields.io/badge/NumPy-0A0E19?style=for-the-badge&logo=numpy&logoColor=8B5CF6" alt="NumPy" />
-  <img src="https://img.shields.io/badge/Plotly-0A0E19?style=for-the-badge&logo=plotly&logoColor=FF3CAC" alt="Plotly" />
-  <img src="https://img.shields.io/badge/Jupyter-0A0E19?style=for-the-badge&logo=jupyter&logoColor=F37626" alt="Jupyter" />
+  <img src="https://img.shields.io/badge/LangGraph-0F1115?style=for-the-badge&logo=langchain&logoColor=C9A96E" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/LLMs-0F1115?style=for-the-badge&logo=openai&logoColor=8FA3BF" alt="LLMs" />
+  <img src="https://img.shields.io/badge/Claude_API-0F1115?style=for-the-badge&logo=anthropic&logoColor=9FB5A8" alt="Claude API" />
+  <img src="https://img.shields.io/badge/Hugging_Face-0F1115?style=for-the-badge&logo=huggingface&logoColor=C9A96E" alt="Hugging Face" />
+  <img src="https://img.shields.io/badge/Pandas-0F1115?style=for-the-badge&logo=pandas&logoColor=C9A96E" alt="Pandas" />
+  <img src="https://img.shields.io/badge/NumPy-0F1115?style=for-the-badge&logo=numpy&logoColor=8FA3BF" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Plotly-0F1115?style=for-the-badge&logo=plotly&logoColor=9FB5A8" alt="Plotly" />
+  <img src="https://img.shields.io/badge/Jupyter-0F1115?style=for-the-badge&logo=jupyter&logoColor=8FA3BF" alt="Jupyter" />
 </p>
 
-<!-- ══════════════════════════ 05 · MISSIONS ══════════════════════════ -->
-<img src="assets/section-projects.svg" width="100%" alt="05 Missions" />
+<!-- ══════════════════════════ 04 · MISSIONS ══════════════════════════ -->
+<img src="assets/section-projects.svg" width="100%" alt="04 Missions" />
 
 <p align="center">
   <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/project-1.svg" width="49%" alt="AI Home Planner" /></a>
@@ -79,35 +72,20 @@ objective:    "Turn research-grade AI into products people actually use."
   <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/project-6.svg" width="49%" alt="Explore more on the portfolio" /></a>
 </p>
 
-<!-- ══════════════════════════ 06 · TELEMETRY ══════════════════════════ -->
-<img src="assets/section-telemetry.svg" width="100%" alt="06 Telemetry" />
+<!-- ══════════════════════════ 05 · TELEMETRY ══════════════════════════ -->
+<img src="assets/section-telemetry.svg" width="100%" alt="05 Telemetry" />
 
 <p align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=dani0431&show_icons=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0A0E19&title_color=00F7FF&icon_color=8B5CF6&text_color=C9D1D9&ring_color=00F7FF" alt="GitHub stats" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dani0431&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0A0E19&title_color=00F7FF&text_color=C9D1D9" alt="Top languages" />
+  <img height="180" src="https://github-readme-stats.vercel.app/api?username=dani0431&show_icons=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0F1115&title_color=C9A96E&icon_color=8FA3BF&text_color=C9CCD1&ring_color=C9A96E" alt="GitHub stats" />
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dani0431&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0F1115&title_color=C9A96E&text_color=C9CCD1" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=dani0431&hide_border=true&border_radius=14&background=0A0E19&ring=8B5CF6&fire=FF3CAC&currStreakNum=E6F1FF&currStreakLabel=00F7FF&sideNums=E6F1FF&sideLabels=C9D1D9&dates=7D8DA6&stroke=1C2742" alt="Contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=dani0431&hide_border=true&border_radius=14&background=0F1115&ring=8FA3BF&fire=9FB5A8&currStreakNum=EEEAE3&currStreakLabel=C9A96E&sideNums=EEEAE3&sideLabels=C9CCD1&dates=8C929C&stroke=262A33" alt="Contribution streak" />
 </p>
 
 <p align="center">
   <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=dani0431&theme=github_dark" alt="Repositories per language" />
   <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=dani0431&theme=github_dark" alt="Most committed languages" />
   <img width="32%" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=dani0431&theme=github_dark&utcOffset=5" alt="Most productive hours (Pakistan time)" />
-</p>
-
-<!-- ══════════════════════════ 07 · ACTIVITY ══════════════════════════ -->
-<img src="assets/section-activity.svg" width="100%" alt="07 Activity stream" />
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dani0431/dani0431/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dani0431/dani0431/output/github-snake.svg" />
-    <img src="https://raw.githubusercontent.com/dani0431/dani0431/output/github-snake-dark.svg" alt="Contribution snake" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/footer.svg" width="100%" alt="End of transmission — thanks for visiting" /></a>
 </p>
