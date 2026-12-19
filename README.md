@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/pill-portfolio.svg" height="36" alt="Portfolio: mohammad-daniyal.vercel.app" /></a>&nbsp;
+  <a href="https://daniyal.tech/"><img src="assets/pill-portfolio.svg" height="36" alt="Portfolio: daniyal.tech" /></a>&nbsp;
   <img src="assets/pill-focus.svg" height="36" alt="Focus: Agentic AI and LLMs" />&nbsp;
   <img src="assets/pill-location.svg" height="36" alt="Based in Islamabad, Pakistan" />&nbsp;
   <img src="https://visitor-badge.laobi.icu/badge?page_id=dani0431.dani0431&left_text=VISITORS&left_color=%230F1115&right_color=%23262A33" height="30" alt="Visitors" />
@@ -60,7 +60,7 @@ objective:    "Turn research-grade AI into products people actually use."
 <img src="assets/section-projects.svg" width="100%" alt="04 Missions" />
 
 <p align="center">
-  <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/project-1.svg" width="49%" alt="AI Home Planner" /></a>
+  <a href="https://daniyal.tech/"><img src="assets/project-1.svg" width="49%" alt="AI Home Planner" /></a>
   <a href="https://ai-tech-business-analyzer.vercel.app"><img src="assets/project-2.svg" width="49%" alt="AI-Tech Business Analyzer" /></a>
 </p>
 <p align="center">
@@ -69,7 +69,7 @@ objective:    "Turn research-grade AI into products people actually use."
 </p>
 <p align="center">
   <a href="https://github.com/dani0431/Pocket_Option_Signal_Bot-"><img src="assets/project-5.svg" width="49%" alt="Real-time Signal Bot" /></a>
-  <a href="https://mohammad-daniyal.vercel.app/"><img src="assets/project-6.svg" width="49%" alt="Explore more on the portfolio" /></a>
+  <a href="https://daniyal.tech/"><img src="assets/project-6.svg" width="49%" alt="Explore more on the portfolio" /></a>
 </p>
 
 <!-- ══════════════════════════ 05 · TELEMETRY ══════════════════════════ -->

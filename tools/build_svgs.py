@@ -460,7 +460,7 @@ def pill(label: str, value: str, color: str, icon: str) -> str:
 
 
 PILLS = [
-    ("portfolio", "PORTFOLIO", "mohammad-daniyal.vercel.app ↗", GOLD, "globe"),
+    ("portfolio", "PORTFOLIO", "daniyal.tech ↗", GOLD, "globe"),
     ("focus", "FOCUS", "Agentic AI · LLMs", STEEL, "chip"),
     ("location", "BASED IN", "Islamabad, PK", SAGE, "pin"),
 ]
